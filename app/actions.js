@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
+import { title } from '@/lib/format.mjs';
 
 const creds = z.object({
   email: z.string().trim().email('Enter a valid email.'),
@@ -14,7 +15,6 @@ const expense = z.object({
 });
 const budgetSchema = z.object({ monthly: z.coerce.number().positive('Budget must be greater than 0.').lt(100000000) });
 
-const title = (s) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
 const isDev = process.env.NODE_ENV === 'development';
 
 // Real message only while developing; generic message for real users.

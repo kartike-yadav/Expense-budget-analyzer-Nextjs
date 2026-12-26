@@ -25,7 +25,7 @@ export default function Dashboard({ email, budget, expenses }) {
 
   function download() {
     const lines = ['EXPENSE AND BUDGET REPORT', '', `Total Budget: ${inr(budget)}`, `Total Spent : ${inr(total)}`, `Remaining   : ${inr(budget - total)}`,
-      ...(total > budget ? ['ALERT: Budget exceeded!'] : []), '', 'Category Breakdown:', ...cats.map(([c, v]) => `${c}: ${inr(v)}`), '', 'All Expenses:', ...expenses.map((e) => `${e.category} - ${inr(e.amount)}`)];
+      ...(total > budget ? ['ALERT: Budget exceeded!'] : []), '', 'Category Breakdown:', ...cats.map(([c, v]) => `${c}: ${inr(v)}`), '', 'Expenses This Month:', ...expenses.map((e) => `${e.category} - ${inr(e.amount)}`)];
     const url = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' }));
     Object.assign(document.createElement('a'), { href: url, download: 'budget_report.txt' }).click();
     URL.revokeObjectURL(url);
@@ -74,7 +74,7 @@ export default function Dashboard({ email, budget, expenses }) {
 
         <section className="panel">
           <h2 style={{ fontSize: '1.3rem' }}>By category</h2>
-          {cats.length === 0 && <p>No expenses yet. Add your first one.</p>}
+          {cats.length === 0 && <p>No expenses this month. Add your first one.</p>}
           {cats.map(([c, v], i) => (
             <div key={c} style={{ marginTop: 12 }}>
               <div className="row" style={{ border: 0, padding: 0 }}><span>{c}{i === 0 && cats.length > 1 ? ' (highest)' : ''}</span><span>{inr(v)}</span></div>
@@ -85,7 +85,7 @@ export default function Dashboard({ email, budget, expenses }) {
       </div>
 
       <section className="panel" style={{ marginTop: 16 }}>
-        <h2 style={{ fontSize: '1.3rem' }}>All expenses</h2>
+        <h2 style={{ fontSize: '1.3rem' }}>This month’s expenses</h2>
         <AnimatePresence initial={false}>
           {expenses.map((e) => (
             <motion.div key={e.id} className="row" layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
