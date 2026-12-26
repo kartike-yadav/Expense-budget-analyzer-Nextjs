@@ -4,6 +4,8 @@ Log your spending, set a monthly budget and get warned before you go over it.
 
 **[🚀 Live Demo](https://expensebudgetanalyser.vercel.app)** (sign up with an email and password to try it)
 
+![Dashboard](screenshot.png)
+
 ## Features
 - Email and password login
 - Add and delete expenses by category
